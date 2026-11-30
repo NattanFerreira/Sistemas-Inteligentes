@@ -32,9 +32,16 @@ texput.log
 Thumbs.db
 
 # Pastas ignoradas
+notebooks/
+Projeto-3-unidade/
 exercicios1u/
+exercicios2u/
 slides/
+2u-slides/
 agy-questao1-3.txt
+data/eurosat/
+data/nsl-kdd/
+data/ionosphere/
 
 # Arquivos pessoais de estudo e defesa (não enviados ao repositório público)
 roteiro_estudos_defesa.md

@@ -82,27 +82,30 @@ Executou-se o protocolo de validação cruzada estratificada em 5 partições (*
 
 > **Enunciado:** *"Avaliação do modelo: utilizando o conjunto de teste, calcule a matriz de confusão e as métricas de acurácia, precisão, recall e F1-score para cada classe. Responda: Entre quais classes o modelo erra com mais frequência?"*
 
-Avaliando o classificador parametrizado com o hiperparâmetro selecionado sobre o conjunto de teste de 320 vinhos, obtiveram-se os seguintes resultados analíticos:
+Avaliando o classificador parametrizado com o hiperparâmetro ótimo selecionado ($k = 15$) sobre o conjunto de teste independente de 320 vinhos, obtiveram-se os seguintes resultados analíticos:
 
 | Classe de Qualidade | Suporte Real | Precisão | Recall | F1-Score |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ruim ($\le 5$)** | 149 | 0,70 | 0,73 | 0,72 |
-| **Médio ($6-7$)** | 167 | 0,74 | 0,73 | 0,74 |
-| **Bom ($\ge 8$)** | 4 | 1,00 | 0,25 | 0,40 |
-| **Desempenho Global (Acurácia)** | **320** | **72,50%** | **72,50%** | **0,72** |
+| **Ruim ($\le 5$)** | 149 | 0,73 | 0,72 | 0,72 |
+| **Médio ($6-7$)** | 167 | 0,73 | 0,76 | 0,75 |
+| **Bom ($\ge 8$)** | 4 | 0,00 | 0,00 | 0,00 |
+| **Desempenho Global (Acurácia)** | **320** | **73,12%** | **73,12%** | **0,73** |
 
-#### Matriz de Confusão no Teste:
+#### Matriz de Confusão no Teste ($k = 15$):
 
 | Classe Real \ Prevista | Previsto: Ruim ($\le 5$) | Previsto: Médio ($6-7$) | Previsto: Bom ($\ge 8$) |
 | :--- | :---: | :---: | :---: |
-| **Real: Ruim ($\le 5$)** | **109** | 40 | 0 |
-| **Real: Médio ($6-7$)** | 45 | **122** | 0 |
-| **Real: Bom ($\ge 8$)** | 1 | 2 | **1** |
+| **Real: Ruim ($\le 5$)** | **107** | 42 | 0 |
+| **Real: Médio ($6-7$)** | 40 | **127** | 0 |
+| **Real: Bom ($\ge 8$)** | 0 | 4 | **0** |
 
 #### Análise: Entre quais classes o modelo erra com mais frequência?
 O classificador erra com expressiva preponderância ao **confundir reciprocamente as classes Ruim ($\le 5$) e Médio ($6-7$)**:
-- **40 amostras da classe Ruim** foram classificadas erroneamente como **Médio**;
-- **45 amostras da classe Médio** foram classificadas erroneamente como **Ruim**.
+- **42 amostras da classe Ruim** foram classificadas erroneamente como **Médio**;
+- **40 amostras da classe Médio** foram classificadas erroneamente como **Ruim**;
+- Totalizando **82 confusões mútuas** entre as classes fronteiriças.
 
 **Justificativa Técnica:**  
-Os rótulos das classes adjacentes (nota 5 versus nota 6) encontram-se situados exatamente no limiar da fronteira de corte estabelecida pela recodificação. As assinaturas físico-químicas de um vinho de nota 5 e de nota 6 sobrepõem-se no espaço euclidiano, tratando-se de uma discriminação sutil e sujeita à própria variabilidade subjetiva das notas atribuídas pelos degustadores. Em contrapartida, para a classe **Bom**, a precisão foi de 100% sobre as predições geradas, porém o recall foi restrito a 25% em decorrência da reduzida densidade de instâncias no espaço amostral (apenas 4 no teste).
+1. **Fronteira Sutil e Subjetividade:** Os rótulos das classes adjacentes (nota 5 versus nota 6) encontram-se situados exatamente no limiar da fronteira de corte estabelecida pela recodificação. As assinaturas físico-químicas de um vinho de nota 5 e de nota 6 sobrepõem-se fortemente no espaço euclidiano, tratando-se de uma discriminação sutil e sujeita à própria variabilidade sensorial dos avaliadores.
+2. **Desempenho Superior no Teste:** A acurácia global com $k = 15$ alcançou **73,12%** (superando os 72,50% que seriam obtidos com $k=1$), comprovando a eficácia da suavização da vizinhança contra o sobreajuste.
+3. **Efeito do Desbalanceamento na Classe Rara:** Para a classe **Bom ($\ge 8$)**, existem apenas 4 amostras no teste frente a 316 das outras duas classes. Na votação de 15 vizinhos mais próximos, a densidade da classe majoritária prevalece sistematicamente, fazendo com que todos os 4 vinhos fossem classificados como Médios (recall 0%).
